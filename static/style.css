@@ -1,0 +1,137 @@
+/* ========= 全局字体与背景：复古图书馆风 ========= */
+body {
+    font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+    background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.8) 0, rgba(248,244,235,0.95) 40%, #f3e7d3 100%),
+        url("img/library-bg.jpg") center/cover fixed;
+    color: #33251a;
+    min-height: 100vh;
+}
+
+.page-wrapper {
+    min-height: calc(100vh - 120px);
+}
+
+.brand-serif {
+    font-family: "Noto Serif SC", "Songti SC", "SimSun", "Crimson Text", Georgia, "Times New Roman", serif;
+    letter-spacing: 0.15em;
+}
+
+/* ========= 顶部导航条：深绿+金色 ========= */
+.main-navbar {
+    background: linear-gradient(135deg, #1f3a33, #273f2f);
+    border-bottom: 3px solid #c89b3c;
+}
+
+.navbar-brand,
+.navbar-nav .nav-link,
+.navbar-text {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.navbar-nav .nav-link.active,
+.navbar-nav .nav-link:hover {
+    color: #f9e2b0 !important;
+}
+
+/* ========= 卡片：仿旧纸书页 ========= */
+.card {
+    border-radius: 0.75rem;
+    border: 1px solid rgba(139, 92, 46, 0.35);
+    background: radial-gradient(circle at top left, #fdf7ea 0, #f5ebd6 55%, #efe1c8 100%);
+    box-shadow:
+        0 10px 25px rgba(87, 65, 31, 0.25),
+        0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+}
+
+.card-header {
+    border-bottom: 1px solid rgba(139, 92, 46, 0.25);
+    border-radius: 0.75rem 0.75rem 0 0 !important;
+    background: linear-gradient(135deg, #f5e1b7, #e5cfa0);
+}
+
+.card-header.bg-light {
+    background: linear-gradient(135deg, #f5e1b7, #e5cfa0);
+}
+
+.card-body {
+    padding: 1.4rem 1.6rem;
+}
+
+/* ========= 按钮：墨绿 / 金色 ========= */
+.btn-primary {
+    background: linear-gradient(135deg, #345c4b, #234135);
+    border: 1px solid #c89b3c;
+    color: #fdf5dd;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #2b4c3f, #1c332a);
+    color: #fffbe6;
+}
+
+.btn-outline-secondary {
+    border-radius: 999px;
+    border-color: #b08c5a;
+    color: #5b4630;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #b08c5a;
+    color: #fffaf2;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #3d6b3a, #275024);
+    border-color: #c2a65a;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #c9983e, #a37016);
+    border-color: #8a5b17;
+    color: #3b2607;
+}
+
+/* ========= 表格：泛黄纸张+暗纹分隔 ========= */
+.table {
+    background-color: transparent;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #f0dfb8, #e7cf9a);
+    border-bottom: 2px solid #b68a3c;
+    color: #3a2a13;
+}
+
+.table tbody tr {
+    background: rgba(255, 252, 242, 0.9);
+}
+
+.table tbody tr:nth-child(even) {
+    background: rgba(248, 239, 220, 0.95);
+}
+
+.table tbody tr:hover {
+    background-color: #f3e1b8;
+}
+
+/* ========= 首页 / 控制台功能卡片 ========= */
+.feature-card {
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 18px 30px rgba(87, 65, 31, 0.35),
+        0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+}
+
+/* ========= 页脚 ========= */
+.main-footer {
+    border-top: 1px solid rgba(148, 107, 69, 0.5);
+    background: rgba(33, 33, 27, 0.92);
+    color: #d7c9a4;
+    font-size: 0.85rem;
+}

@@ -1,0 +1,12 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+library.db
+build/
+*.exe
+app.spec
+LibraryApp.spec
+instance/
+*.pptx
+*.pdf

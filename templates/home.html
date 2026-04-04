@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+
+{% block title %}首页 - 图书管理系统{% endblock %}
+
+{% block content %}
+<div class="row align-items-center justify-content-between gy-4">
+    <div class="col-lg-6">
+        <div class="mb-4">
+            <h1 class="display-5 fw-semibold mb-3">
+                {% if is_logged_in %}
+                    欢迎回来，{{ session.real_name }}！
+                {% else %}
+                    欢迎使用 <span class="text-primary">智慧图书馆</span>
+                {% endif %}
+            </h1>
+            <p class="text-muted lead mb-3">
+                轻量、高效的图书借阅与管理平台，支持用户自助借阅、管理员精细化管理，以及下架统计等功能。
+            </p>
+            {% if not is_logged_in %}
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg px-4">
+                        <i class="bi bi-box-arrow-in-right me-1"></i> 立即登录
+                    </a>
+                    <a href="{{ url_for('register') }}" class="btn btn-outline-secondary btn-lg px-4">
+                        <i class="bi bi-person-plus me-1"></i> 注册新用户
+                    </a>
+                </div>
+            {% else %}
+                <div class="alert alert-info mt-3 shadow-sm">
+                    您已登录，可前往 <a href="{{ url_for('user_dashboard') }}" class="alert-link">个人中心</a>
+                    或直接 <a href="{{ url_for('user_borrow') }}" class="alert-link">浏览书库</a>。
+                </div>
+            {% endif %}
+        </div>
+
+        {% if not is_logged_in %}
+        <div class="card border-0 mt-3">
+            <div class="card-body">
+                <h5 class="card-title mb-3"><i class="bi bi-info-circle me-2 text-primary"></i>测试账号信息</h5>
+                <p class="mb-1"><strong>超级管理员：</strong> superadmin / admin123</p>
+                <p class="mb-1"><strong>普通管理员：</strong> testadmin / test123</p>
+                <p class="mb-0 text-muted"><small>出于安全考虑，正式部署时请修改默认密码。</small></p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="col-lg-5">
+        <div class="row gy-3">
+            <div class="col-12">
+                <div class="card feature-card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">
+                            <i class="bi bi-people-fill text-primary me-2"></i>用户功能
+                        </h5>
+                        <p class="text-muted mb-3">在线浏览馆藏、发起借阅、查看个人借阅记录与修改个人信息。</p>
+                        <div class="d-grid gap-2">
+                            {% if not is_logged_in %}
+                                <a href="{{ url_for('register') }}" class="btn btn-outline-primary">
+                                    <i class="bi bi-person-plus me-1"></i> 用户注册
+                                </a>
+                                <a href="{{ url_for('login') }}" class="btn btn-outline-primary">
+                                    <i class="bi bi-box-arrow-in-right me-1"></i> 用户登录
+                                </a>
+                            {% else %}
+                                <a href="{{ url_for('user_borrow') }}" class="btn btn-outline-primary">
+                                    <i class="bi bi-journal-text me-1"></i> 查看书库
+                                </a>
+                                <a href="{{ url_for('user_dashboard') }}" class="btn btn-outline-primary">
+                                    <i class="bi bi-person-circle me-1"></i> 进入个人中心
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="card feature-card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">
+                            <i class="bi bi-shield-lock-fill text-warning me-2"></i>管理员功能
+                        </h5>
+                        <p class="text-muted mb-3">
+                            支持图书与库存管理、借阅/归还、黑名单、自动下架与统计报表等完整后台能力。
+                        </p>
+                        {% if is_logged_in and (session.is_admin or session.is_super_admin) %}
+                            <div class="d-grid gap-2">
+                                <a href="{{ url_for('admin_dashboard') }}" class="btn btn-primary">
+                                    <i class="bi bi-speedometer2 me-1"></i> 进入管理员面板
+                                </a>
+                                <a href="{{ url_for('admin_books') }}" class="btn btn-outline-secondary">
+                                    <i class="bi bi-journal-bookmark me-1"></i> 图书管理
+                                </a>
+                                <a href="{{ url_for('admin_borrow') }}" class="btn btn-outline-secondary">
+                                    <i class="bi bi-arrow-left-right me-1"></i> 借阅管理
+                                </a>
+                                <a href="{{ url_for('retired_books') }}" class="btn btn-outline-secondary">
+                                    <i class="bi bi-archive me-1"></i> 已下架书籍与统计
+                                </a>
+                                <a href="{{ url_for('book_stats') }}" class="btn btn-outline-secondary">
+                                    <i class="bi bi-graph-up me-1"></i> 借阅统计
+                                </a>
+                                <a href="{{ url_for('auto_retire_books') }}"
+                                   class="btn btn-outline-danger"
+                                   onclick="return confirm('确定要自动下架长期未借阅的书籍吗？')">
+                                    <i class="bi bi-exclamation-triangle me-1"></i> 自动下架长期未借阅书籍
+                                </a>
+                                {% if session.is_super_admin %}
+                                <a href="{{ url_for('manage_admins') }}" class="btn btn-outline-secondary">
+                                    <i class="bi bi-person-gear me-1"></i> 管理员权限管理
+                                </a>
+                                {% endif %}
+                            </div>
+                        {% else %}
+                            <div class="alert alert-secondary mb-0">
+                                只有管理员登录后才可访问后台功能，如需体验请使用测试管理员账号登录。
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
